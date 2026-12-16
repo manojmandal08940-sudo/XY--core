@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XY-CORE | AI Automation Engine by Xyell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-inner: #0f172a;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #6366f1;
+      --accent-purple: #8b5cf6;
+      --accent-green: #22c55e;
+      --accent-green-hover: #16a34a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #60a5fa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-btn {
+      background: var(--accent-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-green-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 46px 0 34px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #60a5fa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 340px;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .trust-strip {
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Card Wrapper */
+    .section-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-card h3 {
+      color: var(--accent-blue);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    /* Problem vs Solution */
+    .compare-item {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 0.93rem;
+    }
+
+    .compare-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bad {
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+
+    .good {
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    /* 3-Step Workflow */
+    .step-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .step-num {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing Cards */
+    .pricing-featured {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.25);
+    }
+
+    .pricing-featured .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pricing-featured h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .price-sub {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .plan-list {
+      text-align: left;
+      list-style: none;
+      background: rgba(15, 23, 42, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .plan-list li {
+      margin-bottom: 8px;
+    }
+
+    .plan-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pricing-growth {
+      background: var(--bg-card);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+
+    .growth-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .growth-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Demo Booking Form */
+    .demo-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .demo-form input,
+    .demo-form select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .demo-form input:focus,
+    .demo-form select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-submit {
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-green-hover);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    details:last-child {
+      margin-bottom: 0;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact & Footer */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 10px 0 36px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">XY-CORE ⚡</div>
+      <a href="#demo-box" class="nav-btn">अभी DEMO लें</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">AI Automation Engine by Xyell ⚡</div>
+      <h1>XY-CORE</h1>
+      <p class="hero-subtitle">अपने Business को 24x7 Auto-Pilot पर डालें</p>
+      <h2 class="hero-headline">एक भी Lead Miss न होने दें — WhatsApp Reply, GST Billing और CRM सब कुछ ऑटोमैटिक!</h2>
+      <p class="hero-desc">भारतीय SMEs, दुकानदारों, कोचिंग, क्लिनिक और सर्विस बिज़नेस के लिए बना All-in-One AI बिज़नेस इंजन।</p>
+      <div class="cta-group">
+        <a href="#demo-box" class="btn-primary">अभी FREE Live Demo बुक करें 🚀</a>
+      </div>
+      <p class="trust-strip">✅ 24 घंटे में Live Setup • ✅ कोई Coding नहीं • ✅ मोबाइल से आसान कंट्रोल</p>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section-box">
+      <h2 class="section-title">XY-CORE से क्या मिलेगा?</h2>
+
+      <div class="feature-card">
+        <h3>1. AI WhatsApp Bot</h3>
+        <p>Customer के सवालों का 5 सेकंड में तुरंत Auto Reply। रात हो या छुट्टी का दिन — Lead कभी Miss नहीं होगा।</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>2. Auto Invoice System</h3>
+        <p>1 Click में प्रोफेशनल GST Bill बनाओ और सीधे ग्राहक के WhatsApp पर भेजो।</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>3. CRM + Lead Dashboard</h3>
+        <p>सारे Customer, फॉलो-अप रिमाइंडर और Sale एक ही जगह Track करो — बिना Excel या डायरी के झंझट के।</p>
+      </div>
+    </section>
+
+    <!-- Problem vs Solution -->
+    <section class="section-box">
+      <h2 class="section-title">XY-CORE क्यों ज़रूरी है?</h2>
+      <div class="compare-item">
+        <div class="bad">❌ देर से reply करने पर ग्राहक competitor के पास चला जाता है</div>
+        <div class="good">✅ AI WhatsApp Bot: 24x7 तुरंत स्मार्ट जवाब और Lead कैप्चर</div>
+      </div>
+      <div class="compare-item">
+        <div class="bad">❌ मैनुअल बिल बनाने और भेजने में रोज़ घंटे बर्बाद होते हैं</div>
+        <div class="good">✅ Auto GST Invoice: 1-Click में बिल जेनरेट और WhatsApp शेयर</div>
+      </div>
+      <div class="compare-item">
+        <div class="bad">❌ पुराने कस्टमर्स और पेंडिंग पेमेंट ट्रैक करना मुश्किल होता है</div>
+        <div class="good">✅ Smart CRM Dashboard: हर कस्टमर और सेल का पूरा हिसाब एक स्क्रीन पर</div>
+      </div>
+    </section>
+
+    <!-- 3-Step Process -->
+    <section class="section-box">
+      <h2 class="section-title">सिर्फ़ 3 आसान स्टेप्स में शुरू करें</h2>
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Business Details शेयर करें</h4>
+            <p>अपने प्रोडक्ट्स, सर्विस और प्राइसिंग की बेसिक जानकारी दें।</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h4>24 घंटे में Live Setup</h4>
+            <p>हमारी टीम आपका AI WhatsApp Bot, GST Invoice और CRM तैयार करती है।</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Auto-Pilot पर बिज़नेस बढ़ाएं</h4>
+            <p>अब Leads खुद हैंडल होंगे, बिल खुद बनेंगे और आप सेल्स बढ़ाने पर फोकस करेंगे।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section id="pricing">
+      <div class="pricing-featured">
+        <div class="tag">🔥 Special Launch Offer</div>
+        <h3>Starter Plan</h3>
+        <div class="price">₹499<span>/Month</span></div>
+        <p class="price-sub">Setup बिल्कुल FREE | 24 घंटे में Live</p>
+        <ul class="plan-list">
+          <li>✔ 24x7 AI WhatsApp Auto-Reply Bot</li>
+          <li>✔ 1-Click GST Invoice Generator</li>
+          <li>✔ Lead & Sales CRM Dashboard</li>
+          <li>✔ Free Guided Onboarding & Setup</li>
+        </ul>
+        <a href="#demo-box" class="btn-primary" style="width:100%;">अभी DEMO लें</a>
+      </div>
+
+      <div class="pricing-growth">
+        <div class="growth-header">
+          <h3 style="font-size:1.2rem;">Growth Plan</h3>
+          <span class="growth-badge">Most Popular</span>
+        </div>
+        <div style="font-size:2rem; font-weight:800; margin-bottom:6px;">₹1,499<span style="font-size:0.95rem; color:var(--text-muted); font-weight:500;">/Month</span></div>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">तेज़ी से बढ़ती टीम और ज़्यादा Leads वाले बिज़नेस के लिए</p>
+        <ul class="plan-list" style="background:var(--bg-card-inner);">
+          <li>✔ Unlimited Leads & Automated Follow-ups</li>
+          <li>✔ Custom Branded GST Invoices + Payment Tracking</li>
+          <li>✔ Multi-Staff Access & Role Control</li>
+          <li>✔ Priority WhatsApp & Call Support</li>
+        </ul>
+        <a href="#demo-box" class="btn-primary" style="width:100%; max-width:none;">Growth Demo बुक करें</a>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Form -> Opens WhatsApp -->
+    <section id="demo-box" class="section-box">
+      <h2 class="section-title">2-मिनट का FREE Live Demo लें</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">नीचे अपनी डिटेल्स भरें — सीधे WhatsApp पर आपका Live Demo शुरू हो जाएगा:</p>
+      <form class="demo-form" onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="ownerName" placeholder="आपका नाम (उदा. राहुल शर्मा)" required />
+        <input type="text" id="bizName" placeholder="आपके Business का नाम" required />
+        <select id="planChoice">
+          <option value="Starter Plan (₹499/Month)">Starter Plan (₹499/Month - Launch Offer)</option>
+          <option value="Growth Plan (₹1,499/Month)">Growth Plan (₹1,499/Month)</option>
+        </select>
+        <button type="submit" class="btn-submit">WhatsApp पर FREE Demo पाएं 🚀</button>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-box">
+      <h2 class="section-title">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+      <details>
+        <summary>क्या इसे चलाने के लिए Coding या Technical ज्ञान चाहिए?</summary>
+        <p>बिल्कुल नहीं! हमारी टीम 24 घंटे में पूरा सिस्टम सेटअप करके देती है और आप इसे अपने मोबाइल फोन से आसानी से चला सकते हैं।</p>
+      </details>
+      <details>
+        <summary>कितनी देर में मेरा XY-CORE सिस्टम Live हो जाएगा?</summary>
+        <p>आपकी बिज़नेस डिटेल्स मिलने के 24 घंटे के अंदर आपका AI Bot, GST Invoice और CRM पूरी तरह लाइव हो जाता है।</p>
+      </details>
+      <details>
+        <summary>क्या मेरा ग्राहक और बिलिंग डेटा सुरक्षित रहेगा?</summary>
+        <p>हाँ, हर बिज़नेस का डेटा पूरी तरह अलग और सुरक्षित रखा जाता है।</p>
+      </details>
+    </section>
+
+    <!-- Direct Contact -->
+    <section class="contact-card">
+      <h3>कोई सवाल है? सीधे बात करें</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:8px;">हमारी टीम आपकी मदद के लिए उपलब्ध है:</p>
+      <a class="contact-link" href="https://wa.me/918260790971?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20XY-CORE%20%E0%A4%95%E0%A4%BE%20Live%20Demo%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank">
+        📞 Call / WhatsApp: 8260790971
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Xyell Technologies. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('ownerName').value.trim();
+      const biz = document.getElementById('bizName').value.trim();
+      const plan = document.getElementById('planChoice').value;
+      const phone = "918260790971";
+
+      const message = `नमस्ते Xyell Team! 🚀\nमुझे *XY-CORE* का FREE Live Demo चाहिए।\n\n👤 नाम: ${name}\n🏢 Business: ${biz}\n📦 Plan: ${plan}`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
+
